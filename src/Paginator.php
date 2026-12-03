@@ -6,7 +6,7 @@ namespace Zing\QueryBuilder;
 
 class Paginator
 {
-    private string $name;
+    private readonly string $name;
 
     private int $default;
 

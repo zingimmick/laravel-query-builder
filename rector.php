@@ -2,18 +2,19 @@
 
 declare(strict_types=1);
 
+use Rector\Config\RectorConfig;
 use Rector\PHPUnit\Set\PHPUnitSetList;
 use Rector\Privatization\Rector\MethodCall\PrivatizeLocalGetterToPropertyRector;
-use Rector\Set\ValueObject\LevelSetList;
 use Zing\CodingStandard\Set\RectorSetList;
 
-return static function (\Rector\Config\RectorConfig $rectorConfig): void {
-    $rectorConfig->sets([LevelSetList::UP_TO_PHP_80, PHPUnitSetList::PHPUNIT_CODE_QUALITY, RectorSetList::CUSTOM]);
-    $rectorConfig->parallel();
-    $rectorConfig->skip([
+return RectorConfig::configure()
+    ->withPhpSets()
+    ->withSets([PHPUnitSetList::PHPUNIT_CODE_QUALITY, RectorSetList::CUSTOM])
+    ->withParallel()
+    ->withSkip([
         PrivatizeLocalGetterToPropertyRector::class,
-    ]);
-    $rectorConfig->paths([
+    ])
+    ->withPaths([
         __DIR__ . '/bin',
         __DIR__ . '/samples',
         __DIR__ . '/config',
@@ -22,4 +23,3 @@ return static function (\Rector\Config\RectorConfig $rectorConfig): void {
         __DIR__ . '/ecs.php',
         __DIR__ . '/rector.php',
     ]);
-};

@@ -576,7 +576,6 @@ final class BuilderTest extends TestCase
     {
         $filter = Filter::scope('name')->withCast(CastType::INTEGER);
         $method = (new \ReflectionClass($filter))->getMethod('resolveValueForFiltering');
-        $method->setAccessible(true);
         $this->assertSame(1, $method->invokeArgs($filter, ['1']));
     }
 
