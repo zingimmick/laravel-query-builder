@@ -5,10 +5,10 @@ declare(strict_types=1);
 use Symplify\EasyCodingStandard\Config\ECSConfig;
 use Zing\CodingStandard\Set\ECSSetList;
 
-return static function (ECSConfig $ecsConfig): void {
-    $ecsConfig->sets([ECSSetList::PHP_80, ECSSetList::CUSTOM]);
-    $ecsConfig->parallel();
-    $ecsConfig->paths(
+return ECSConfig::configure()
+    ->withSets([ECSSetList::PHP_82, ECSSetList::CUSTOM])
+    ->withParallel()
+    ->withPaths(
         [
             __DIR__ . '/bin',
             __DIR__ . '/samples',
@@ -19,4 +19,3 @@ return static function (ECSConfig $ecsConfig): void {
             __DIR__ . '/rector.php',
         ]
     );
-};
